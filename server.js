@@ -1,22 +1,16 @@
 const express = require('express');
 const app = express();
 const PORT = 5000;
-
 // Middleware to parse JSON bodies
 app.use(express.json());
-
 // 1. Root Route
-
 app.get('/', (req, res) => {
   res.send('Server Running Successfully');
 });
-
 // 2. Simple String Response
-
 app.get('/welcome', (req, res) => {
   res.send('Welcome to Express Learning');
 });
-
 // 3. JSON Response
 
 app.get('/student', (req, res) => {
@@ -59,8 +53,7 @@ app.post('/product', (req, res) => {
 app.post('/login', (req, res) => {
   const username = req.header('username');
   const password = req.header('password');
-
-  res.json({
+res.json({
     message: 'Login data received',
     credentials: {
       username,
